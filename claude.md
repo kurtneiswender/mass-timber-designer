@@ -242,14 +242,140 @@ This tool serves the **early conceptual design phase** where architects need to:
 ## Future Expansion Ideas
 (Post-MVP, not in initial scope)
 
-1. **Material Quantities/Costing**: Calculate board feet, panel counts, rough cost estimates
-2. **Export to CAD**: Generate DXF or IFC files for import into Revit/Rhino
-3. **Structural Validation**: Basic span checks, load path visualization
-4. **Prefab Coordination**: Panel numbering and shop drawing generation
-5. **LLM Integration**: Natural language parameter input ("design a 4-story building with 20-foot bays")
-6. **Code Compliance**: Egress checks, accessibility requirements
-7. **Site Context**: Import site boundary, sun studies, zoning envelope
-8. **Comparison Mode**: Side-by-side comparison of different schemes
+### Phase 6: Custom Floorplan Drawing & Smart Grid Fitting
+**Priority: High** - Transforms from parametric grid to real architectural workflow
+
+**Option A: In-App Drawing Tool**
+- 2D sketch interface to draw building outline/footprint
+- Click-to-draw polygon or rectangle shapes
+- Snap to dimensions in imperial/metric
+- Algorithm to fit optimal column grid within drawn shape
+- Minimize cantilevers, maximize regular bays
+- Show multiple grid options with structural efficiency scores
+
+**Option B: CAD File Import**
+- Accept .DWG/.DXF files with building outline polylines
+- Parse 2D floor plan boundary
+- Extract existing column locations if present
+- Auto-generate mass timber grid proposal
+- Highlight deviations from ideal mass timber dimensions
+
+**Implementation Considerations:**
+- Start with simple rectangles, then L-shapes, then arbitrary polygons
+- Grid fitting algorithm: balance regular bays vs. building efficiency
+- Visual feedback showing which grid solution is most structurally sound
+- Consider bay span limits from CLT floor ply capacity
+
+---
+
+### Phase 7: Enhanced Window Control System
+**Priority: High** - Windows are currently basic, need professional-grade control
+
+**Features Needed:**
+- **Individual Window Sizing**: Click window to adjust width/height with handles
+- **Window Presets**: Common sizes (3'×4', 4'×6', 6'×8', storefront, curtain wall)
+- **Rhythmic Placement**: "Every other bay", "centered", "left-aligned" patterns
+- **Floor-to-Ceiling Heights**: Full-height glazing option
+- **Grouped Operations**: Select multiple windows, adjust all simultaneously
+- **Coordination Check**: Warning if window doesn't fit within wall panel module
+- **Head Height Standardization**: Enforce consistent sill/head heights per floor
+
+**Window-to-Panel Coordination:**
+- CLT wall panels most efficient at 8' widths (up to 16' tall)
+- Show panel joints in wall visualization
+- Warn when window placement forces inefficient panel cuts
+- Suggest window positions that align with 8' panel module
+
+---
+
+### Phase 8: Column Structural Verification
+**Status:** Beams and floors have checks, columns need them
+
+**Checks to Add:**
+- **Axial Load Capacity**: Tributary area × floors × loading = compression check
+- **Slenderness Check**: Already implemented per-floor, add cumulative building height check
+- **Buckling Warnings**: For tall/slender columns suggest bracing or upsizing
+- **Load Path Visualization**: Color-code columns by load intensity (light to heavy)
+- **Foundation Implications**: Show column reaction forces for foundation sizing
+
+---
+
+### Phase 9: Material Quantity Takeoffs & Optimization
+**Priority: Medium** - Critical for cost estimation and prefab coordination
+
+**Quantity Calculations:**
+- **Total Floor Area**: Gross square footage per floor and building total
+- **Column Count & Volume**: List of all glulam columns with dimensions, board feet
+- **Floor Panels**: Total CLT area by ply count, number of panels, square footage
+- **Wall Panels**: Total CLT area by ply count, accounting for window openings
+- **Beams**: Linear feet by size, total board feet
+- **Window Area**: Total glazing square footage
+
+**Panel Optimization Analysis:**
+- CLT panels manufactured in standard sheets (typically 8'×20', 8'×24', 10'×40')
+- Calculate **panel utilization percentage**
+- Report **wasted square footage** where panels are cut but remainder unused
+- Suggest dimensional tweaks to improve panel efficiency
+- Example: "Adjusting bay spacing from 20'-3" to 20'-0" saves 12% in floor panel waste"
+
+**Export Formats:**
+- CSV material list for cost estimation
+- Visual cut sheets showing panel layouts
+- Prefab shop drawing coordination numbers
+
+---
+
+### Phase 10: Default View & UI Improvements
+**Priority: Quick Win** - Better first impression
+
+**Changes:**
+- **Default State**: Start with 1 floor, walls turned OFF (shows structure clearly)
+- **Camera Position**: Isometric view showing structure from favorable angle
+- **Progressive Disclosure**: "Add walls" prompt after user explores grid
+- **Tutorial Overlay** (optional): "Adjust bay spacing to see structure update"
+
+---
+
+### Phase 11: Export & Interoperability
+**Priority: Medium** - Share designs with other tools
+
+**Export Options:**
+- **3D Model Export**: glTF/GLB for viewing in other 3D apps
+- **DXF/DWG**: 2D plans and elevations for CAD import
+- **IFC**: BIM export for Revit/ArchiCAD
+- **PDF Report**: Dimensioned drawings + material takeoff
+- **Screenshot with Annotations**: Dimension overlay + material summary
+
+---
+
+### Phase 12: Advanced Features (Future)
+**Lower Priority** - Nice-to-have enhancements
+
+1. **Code Compliance**: Egress checks, accessibility requirements, fire ratings
+2. **Site Context**: Import site boundary, sun studies, zoning envelope
+3. **Comparison Mode**: Side-by-side comparison of different schemes
+4. **LLM Integration**: Natural language parameter input ("design a 4-story building with 20-foot bays")
+5. **Prefab Sequencing**: Assembly order visualization, erection planning
+6. **Carbon Calculation**: Embodied carbon savings vs. steel/concrete
+7. **Cost Estimator**: Real-time cost based on regional material pricing
+8. **Collaboration**: Share URL with parameters, multi-user editing
+
+---
+
+### Notes on Implementation Priority
+
+**Next Session Focus (Suggested Order):**
+1. Default view fix (1 floor, walls off) - **Quick win, better demo**
+2. Total floor area calculation - **Easy, high value**
+3. Material quantity takeoffs - **Professional credibility**
+4. Column structural checks - **Complete the structural verification suite**
+5. Window sizing controls - **High user demand**
+6. Custom floorplan drawing/import - **Major feature, requires research**
+
+**Decision Points:**
+- **Drawing tool**: Start with simple in-app rectangle tool, validate workflow, then add DWG import
+- **Window control**: Start with preset sizes + drag handles, defer rhythmic patterns
+- **Panel optimization**: Start with utilization percentage, defer cut optimization suggestions
 
 ## Success Metrics
 

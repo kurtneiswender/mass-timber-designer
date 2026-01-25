@@ -298,7 +298,8 @@ export interface StructuralWarning {
 
 /**
  * Default building parameters for initial state
- * 3×4 bay grid with 20' spacing, standard columns, 4 floors
+ * 3×4 bay grid with 20' spacing, standard columns, 1 floor
+ * Starts with walls OFF to show structural system clearly
  */
 export const DEFAULT_BUILDING_PARAMETERS: BuildingParameters = {
   grid: {
@@ -317,13 +318,13 @@ export const DEFAULT_BUILDING_PARAMETERS: BuildingParameters = {
     enabled: true,
   },
   floor: {
-    count: 4,      // 4 stories
+    count: 1,      // 1 story (better starting view)
     height: 144,   // 12 feet floor-to-floor
     plyCount: 7,   // 7-ply CLT (~9⅝" thick)
   },
   wall: {
     plyCount: 5,   // 5-ply CLT (~6⅞" thick)
-    enabled: true,
+    enabled: false, // Start with walls OFF to show structure
   },
   windows: {
     windows: [],
