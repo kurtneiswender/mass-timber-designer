@@ -7,7 +7,6 @@
  */
 
 import { useMemo } from 'react';
-import * as THREE from 'three';
 import type {
   GridParameters,
   FloorParameters,
@@ -131,13 +130,6 @@ export function WallPanels({ grid, floor, wall, windows, onWallClick }: WallPane
     totalX,
     totalZ,
   ]);
-
-  // Check if a wall segment has a window
-  const hasWindow = (facade: FacadeDirection, bayIndex: number, floorLevel: number) => {
-    return windows.windows.some(
-      (w) => w.facade === facade && w.bayIndex === bayIndex && w.floorLevel === floorLevel
-    );
-  };
 
   // Get window for a specific location
   const getWindow = (facade: FacadeDirection, bayIndex: number, floorLevel: number) => {
