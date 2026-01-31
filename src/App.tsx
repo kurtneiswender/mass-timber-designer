@@ -10,6 +10,7 @@ import type { BuildingParameters, FacadeDirection, WindowInstance } from './type
 import { DEFAULT_BUILDING_PARAMETERS } from './types/building';
 import { Scene3D, Scene3DHandle } from './components/Scene3D';
 import { ControlPanel } from './components/ControlPanel';
+import { Analytics } from '@vercel/analytics/react';
 
 function App() {
   const [params, setParams] = useState<BuildingParameters>(DEFAULT_BUILDING_PARAMETERS);
@@ -85,6 +86,9 @@ function App() {
           Click on wall panels to add/remove windows
         </p>
       </div>
+
+      {/* Vercel Web Analytics */}
+      <Analytics />
     </div>
   );
 }
